@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({ sk-proj-OV5DniqZ9PdlqsOIqMoKPEgvM9yUvPivdS-plQOneb3gEfUragh6C6qxuoWlEheZ9Tq9mHAMWXT3BlbkFJi37pvsIkjTu1xPxU
+                          _T_gJeQ4fOigOLGd2dU1yf5WN3Nd6qDeRL55wL8ZYH95HebvStjYuXcg0A: process.env.OPENAI_API_KEY });
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
