@@ -247,7 +247,6 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('verbum'))||{})}catch(e){}
 resume();render();
 const loaded=idb().then(d=>{if(d){B=d;book=cap=0;resume();render()}}).catch(()=>{});
 Promise.all([loaded,document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(hide);setTimeout(hide,6000);
-// VERBUM IA utiliza el backend propio de Vercel; la clave nunca llega al navegador.
 AI=async(messages,{signal,onText}={})=>{
   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages}),signal});
   let data={};try{data=await response.json()}catch{}
@@ -260,7 +259,6 @@ const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;syn
 try{const r=db.doc('data/users/'+await u.id()+'/estado'),s=await r.get();if(s.exists)Object.assign(S,JSON.parse(s.data().json));else if(s.metadata?.fromCache)return;ref=r;resume();if(V!='ia')render()}catch(e){}}
 catch(e){}})();
   import OpenAI from 'openai';
-
 const openai = new OpenAI({ sk-proj-OV5DniqZ9PdlqsOIqMoKPEgvM9yUvPivdS-plQOneb3gEfUragh6C6qxuoWlEheZ9Tq9mHAMWXT3BlbkFJi37pvsIkjTu1xPxU
                           _T_gJeQ4fOigOLGd2dU1yf5WN3Nd6qDeRL55wL8ZYH95HebvStjYuXcg0A: process.env.OPENAI_API_KEY });
 
